@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sravani · Web Developer & Python Enthusiast</title>
+
+<!-- Google Fonts + Enhanced Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome 6 (free icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #fefaf5;
+    color: #1e1e2a;
+    scroll-behavior: smooth;
+    line-height: 1.5;
+  }
+
+  /* Custom smooth gradient accents */
+  ::selection {
+    background: #e0c3a0;
+    color: #1e1e2a;
+  }
+
+  /* container utility */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* NAVBAR — refined glassmorphism touch */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    backdrop-filter: blur(2px);
+    background: rgba(254, 250, 245, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #2c3e2f, #9b6b43);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #2d2e32;
+    transition: 0.2s;
+    font-size: 1rem;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #c17b4c;
+    transition: width 0.25s ease;
+    border-radius: 4px;
+  }
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  .nav-links a:hover {
+    color: #c17b4c;
+  }
+
+  /* HERO SECTION – IMAGE FIRST layout (flex column on mobile, row on desktop but visual priority: image top) */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 32px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  /* Image container - appears first */
+  .hero-image {
+    margin-bottom: 2rem;
+  }
+  .profile-photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+    border: 4px solid white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #e9dfd3;
+  }
+  .profile-photo:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* hero content styling */
+  .hero-content {
+    max-width: 750px;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #f0e2d4;
+    padding: 6px 18px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a5592c;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3px;
+  }
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to right, #2d3e2b, #b1622c);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 1.2rem;
+  }
+  .hero p {
+    font-size: 1.12rem;
+    color: #4a4a55;
+    margin-bottom: 2rem;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1f2a1b;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.25s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn i {
+    font-size: 0.9rem;
+    transition: transform 0.2s;
+  }
+  .btn:hover {
+    background: #9b5e34;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(155, 94, 52, 0.2);
+  }
+  .btn:hover i {
+    transform: translateX(4px);
+  }
+  
+  /* section headers */
+  .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .section-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    display: inline-block;
+    background: linear-gradient(120deg, #2c3e2f, #b46a3a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    position: relative;
+  }
+  .section-header h2:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #d99e6b;
+    margin: 12px auto 0;
+    border-radius: 4px;
+  }
+
+  /* PROJECTS grid – modern cards */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+  .project-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 1.8rem;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.12);
+    border-color: #f0dfcf;
+  }
+  .project-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: #bc7648;
+  }
+  .project-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .project-card p {
+    color: #4b5563;
+    line-height: 1.5;
+  }
+  .project-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #f3ede7;
+    padding: 4px 12px;
+    border-radius: 30px;
+    color: #9b5e34;
+  }
+
+  /* SKILLS section – modern pill design */
+  .skills-section {
+    background: #ffffffea;
+    border-radius: 48px;
+    margin: 20px 0 30px;
+    padding: 2rem 2rem;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.02);
+  }
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 1rem;
+  }
+  .skill-pill {
+    background: #f4ede7;
+    padding: 10px 24px;
+    border-radius: 60px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    color: #3c2a22;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    border: 1px solid #fff5ed;
+  }
+  .skill-pill:hover {
+    background: #e6d5c8;
+    transform: scale(1.02);
+    color: #834e2c;
+  }
+
+  /* about + contact cards */
+  .about-card, .contact-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem 2rem;
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+    border: 1px solid #f3e9e1;
+  }
+  .about-card p, .contact-card p {
+    font-size: 1.05rem;
+    color: #2d3e40;
+  }
+  .contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fcf8f4;
+    padding: 0.8rem 1.8rem;
+    border-radius: 60px;
+    transition: 0.2s;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .contact-item i {
+    font-size: 1.5rem;
+    color: #b56938;
+    width: 32px;
+  }
+  .contact-item span {
+    font-weight: 500;
+    color: #2f2e33;
+  }
+  .contact-item:hover {
+    background: #f2e9e2;
+    transform: translateX(4px);
+  }
+  a.contact-item {
+    display: flex;
+  }
+
+  /* footer - light black / charcoal */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #1e1e24;
+    color: #cdcdd4;
+    border-top: 1px solid #2c2c34;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+  }
+  footer p {
+    color: #b3b3c2;
+  }
+  footer a {
+    color: #d9b48b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  footer a:hover {
+    color: #f3cfaa;
+    text-decoration: underline;
+  }
+  .footer-heart {
+    color: #e0a878;
+  }
+
+  /* spacings */
+  .section {
+    padding: 60px 0 40px;
+  }
+
+  /* responsive */
+  @media (max-width: 780px) {
+    .navbar {
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+    }
+    .nav-links {
+      gap: 1.5rem;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+    .hero {
+      padding: 40px 20px;
+    }
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+    }
+    .container {
+      padding: 0 20px;
+    }
+    .section-header h2 {
+      font-size: 1.9rem;
+    }
+    .hero-badge {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* custom subtle scroll */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f2e6dd;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c28b60;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">✨ Sravani</div>
+  <ul class="nav-links">
+    <li><a href="#work"><i class="fas fa-code" style="margin-right: 6px;"></i> Work</a></li>
+    <li><a href="#skills"><i class="fas fa-cogs"></i> Skills</a></li>
+    <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO SECTION: IMAGE FIRST, then aspiring developer badge, title, description -->
+<div class="hero">
+  <div class="hero-image">
+    <img class="profile-photo" 
+         src="srav.jpg"
+         alt="Sravani's profile photo"
+         onerror="this.src='https://randomuser.me/api/portraits/women/68.jpg'">
+    <!-- You can replace the src with your actual photo path (e.g., "myphoto.jpg") -->
+  </div>
+  
+  <div class="hero-content">
+    <!-- Aspiring Developer badge -->
+    <div class="hero-badge">
+      <i class="fas fa-laptop-code"></i> Aspiring Developer
+    </div>
+    
+    <!-- Main title: Web Developer & Python Enthusiast -->
+    <h1>Web Developer & Python Enthusiast</h1>
+    
+    <!-- Description paragraph exactly as requested -->
+    <p>I'm Sravani — a B.Tech student specializing in AI & ML, building real-world projects like eCommerce platforms, authentication systems, and intelligent chatbots.</p>
+    
+    <a href="#work" class="btn">Explore my work <i class="fas fa-arrow-right"></i></a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PROJECTS SECTION -->
+  <section id="work" class="section">
+    <div class="section-header">
+      <h2><i class="fas fa-rocket"></i> Featured projects</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Flowers To You</h3>
+        <p>Full-stack eCommerce experience — online flower store built with HTML, CSS, JavaScript, django, MySQL. Cart, wishlist & smooth UI.</p>
+        <span class="project-tag">django · MySQL · JS</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-user-lock"></i></div>
+        <h3>Simple Registration Form</h3>
+        <p>Registration form using Tkinter in python - The form including fields such as name, email, age, etc. This task will help me to grasp the fundamentals of GUI development.</p>
+        <span class="project-tag">Python · Tkinter</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-robot"></i></div>
+        <h3>Python Chatbot</h3>
+        <p>Responsive and interactive chatbot that can engage with users effectively. Great demonstration of Python fundamentals.</p>
+        <span class="project-tag">Python · NLTK</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="section">
+    <div class="section-header">
+      <h2><i class="fas fa-microchip"></i> Tech stack & tools</h2>
+    </div>
+    <div class="skills-section">
+      <div class="skills-cloud">
+        <span class="skill-pill"><i class="fab fa-python"></i> Python</span>
+        <span class="skill-pill"><i class="fab fa-html5"></i> HTML5</span>
+        <span class="skill-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
+        <span class="skill-pill"><i class="fab fa-js"></i> JavaScript</span>
+        <span class="skill-pill"><i class="fas fa-python"></i> Django</span>
+        <span class="skill-pill"><i class="fas fa-table"></i> SQL</span>
+        <span class="skill-pill"><i class="fab fa-git-alt"></i> Git/GitHub</span>
+        <span class="skill-pill"><i class="fas fa-cloud"></i> REST APIs</span>
+        <span class="skill-pill"><i class="fas fa-cogs"></i> Tkinter</span>
+        <span class="skill-pill"><i class="fab fa-react"></i> React.js</span>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT ME SECTION -->
+  <section id="about" class="section">
+    <div class="section-header">
+      <h2><i class="fas fa-heart"></i> About me</h2>
+    </div>
+    <div class="about-card">
+      <p style="font-size: 1.08rem; line-height: 1.6;">Hey, I'm <strong>Sravani</strong> — a passionate B.Tech student specializing in Artificial Intelligence & Machine Learning. I believe in the magic of turning ideas into functional, beautiful web applications. My journey started with Python, and now I love crafting full-stack experiences with Django, MySQL, and modern frontend tools. When I'm not coding, I explore design aesthetics or contribute to open-source. I aim to build scalable and human-centric digital products. Let's create something meaningful together! 🚀</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION (clickable links) -->
+  <section id="contact" class="section">
+    <div class="section-header">
+      <h2><i class="fas fa-paper-plane"></i> Let's connect</h2>
+    </div>
+    <div class="contact-card">
+      <div class="contact-details">
+        <!-- Email: opens default mail client -->
+        <a href="mailto:sakesravani167@gmail.com?subject=Hello%20Sravani&body=I%20came%20across%20your%20portfolio" class="contact-item" style="text-decoration: none;">
+          <i class="fas fa-envelope"></i>
+          <span>sakesravani167@gmail.com</span>
+        </a>
+        <!-- Phone: opens dialer -->
+        <a href="tel:+919381436889" class="contact-item" style="text-decoration: none;">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 9381436889</span>
+        </a>
+        <!-- LinkedIn: opens profile in new tab -->
+        <a href="https://www.linkedin.com/in/s-sravani-8b9225316" target="_blank" rel="noopener noreferrer" class="contact-item" style="text-decoration: none;">
+          <i class="fab fa-linkedin"></i>
+          <span>linkedin.com/in/s-sravani-8b9225316</span>
+        </a>
+        <!-- GitHub: opens github profile -->
+        <a href="https://github.com/Sravani-9876" target="_blank" rel="noopener noreferrer" class="contact-item" style="text-decoration: none;">
+          <i class="fab fa-github"></i>
+          <span>github.com/Sravani-9876</span>
+        </a>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: #7e6a5a; text-align: center;"><i class="fas fa-mug-hot"></i> Open for collaborations, internships & creative projects — just drop a message!</p>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER (light black background) -->
+<footer>
+  <p>© 2026 Sravani — Built with <i class="fas fa-heart footer-heart"></i> using HTML/CSS & modern design vibes</p>
+  <p style="margin-top: 8px; font-size: 0.75rem;">✨ Web developer | Python enthusiast | Forever curious</p>
+  <p style="margin-top: 8px; font-size: 0.7rem;">
+    <a href="mailto:ss12344@gmail.com">Email me</a> • 
+    <a href="https://github.com/sravani-codes" target="_blank">GitHub</a> • 
+    <a href="https://www.linkedin.com/in/sravani-dev" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+
+</body>
+</html>
